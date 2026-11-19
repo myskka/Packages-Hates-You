@@ -2,24 +2,27 @@ using UnityEngine;
 
 public class PlayerMove : MonoBehaviour
 {
-    public int playerSpeed = 5;
-    public int playerJumpHeight = 2;
-
-    int currentSpeed;
-    int weight;
-
-    void Start()
-    {
-        
-    }
-
+    public int scrollSpeed = 8;
     void Update()
     {
-        
+        MoveForward();
+        detect_floor();
     }
 
     void MoveForward()
     {
-        transform.Translate(Vector3.right * playerSpeed * Time.deltaTime);
+        transform.Translate(Vector3.right * scrollSpeed * Time.deltaTime);
+    }
+
+    void detect_floor()
+    {
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 1f))
+        {
+            Levels level = hit.collider.GetComponent<Levels>();
+            if (level != null)
+            {
+                level.SpawnOnContact();
+            }
+        }
     }
 }
