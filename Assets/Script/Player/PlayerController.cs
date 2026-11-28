@@ -23,17 +23,20 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow))
         {
             HandleJump();
         }
-        else if (Input.GetKeyUp(KeyCode.Space))
+        else if (Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.UpArrow))
         {
-            rigidbody.linearVelocity = new Vector3(rigidbody.linearVelocity.x, 0f, rigidbody.linearVelocity.z);
-            rigidbody.AddForce(Vector3.zero, ForceMode.Impulse);
+            if (rigidbody.linearVelocity.y > 0.01f)
+            {
+                rigidbody.linearVelocity = new Vector3(rigidbody.linearVelocity.x, 0f, rigidbody.linearVelocity.z);
+                rigidbody.AddForce(Vector3.zero, ForceMode.Impulse);
+            }
         }
 
-        if (Input.GetKeyDown(KeyCode.S))
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             HandleOneWayDown();
         }
@@ -47,7 +50,7 @@ public class PlayerController : MonoBehaviour
 
     void detect_floor()
     {
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 250f))
+        if (Physics.Raycast(transform.position, Vector3.down + new Vector3(0,0,1.0f), out RaycastHit hit, 500f))
         {
             Levels level = hit.collider.GetComponent<Levels>();
             OneWayBoxCollider oneWayPlatform = hit.collider.GetComponent<OneWayBoxCollider>();
@@ -86,7 +89,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleOneWayDown()
     {
-        if (Input.GetKeyDown(KeyCode.S))
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 250f, groundLayer))
             {

@@ -119,6 +119,52 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &187965551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 187965553}
+  - component: {fileID: 187965552}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &187965552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187965551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016bc98e52a0324abc130a17467e20a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  levelData: {fileID: 11400000, guid: e81a4012faa7a404d96bed2612e50325, type: 2}
+  roadCurrentProgress: 0
+--- !u!4 &187965553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187965551}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -30.88591, y: -0.7538, z: -4.97693}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &202748865
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,7 +255,8 @@ Transform:
   m_LocalPosition: {x: -32.4085, y: -0.4375, z: -5.451}
   m_LocalScale: {x: 0.16837926, y: 0.054245, z: 0.04433986}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1538758320}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!65 &202748871
@@ -519,8 +566,6 @@ GameObject:
   - component: {fileID: 1538758318}
   - component: {fileID: 1538758316}
   - component: {fileID: 1538758315}
-  - component: {fileID: 1538758322}
-  - component: {fileID: 1538758323}
   - component: {fileID: 1538758324}
   m_Layer: 0
   m_Name: box
@@ -576,7 +621,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 120
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!23 &1538758318
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -642,48 +687,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1538758314}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.70710677, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -32.53, y: 0.09, z: -5.451}
-  m_LocalScale: {x: 0.054245, y: 0.054245, z: 0.054245}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.72157407, y: 0, z: 11.896744}
+  m_LocalScale: {x: 0.32215962, y: 1, z: 1.2233912}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 202748870}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!114 &1538758322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1538758314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f41d84e2a899ef644ab5e7a0e8ff8937, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RandomMovement
-  jumpForce: 5
-  horizontalSpeed: 2
---- !u!114 &1538758323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1538758314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63c78dc31330ad54f85666ca8e1d7592, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  playerSpeed: 0
-  playerJumpHeight: 0
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  groundCheckMargin: 0.1
-  screenPadding: 0.05
-  camera: {fileID: 2078363585}
-  playerCollider: {fileID: 1538758315}
 --- !u!114 &1538758324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -696,8 +706,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae3c89d5f980af34585cd9782fa641c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PackageHealth
-  healthData: {fileID: 11400000, guid: 9f70236a8c4c346448ff188858f59354, type: 2}
+  package: {fileID: 11400000, guid: 9f70236a8c4c346448ff188858f59354, type: 2}
   damageJumpForce: 2
+  packagePosition: {fileID: 1538758320}
+  playerPosition: {fileID: 202748870}
+  PostionOffset: {x: -0.5, y: 0.25, z: 0}
+  mainCam: {fileID: 2078363585}
+  screenPadding: 0.05
+  currState: 0
+  is_playing: 0
+  time_left: 0
 --- !u!1 &2035829275 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3487258548234624653, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
@@ -909,6 +927,22 @@ PrefabInstance:
       propertyPath: platformsSystem
       value: 
       objectReference: {fileID: 371109106}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: platformXAxisOffset
+      value: -13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: levelPlatformsPrefab.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: 'levelPlatformsPrefab.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3487258548234624653, guid: 145398a73f4d5364b8a84ab25d2ca96a, type: 3}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: 'levelPlatformsPrefab.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3487258548234624653, guid: ac8a4e005bce63844927f194df544370, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -919,8 +953,8 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 410087041}
+  - {fileID: 187965553}
   - {fileID: 832575519}
   - {fileID: 202748870}
-  - {fileID: 1538758320}
   - {fileID: 371109105}
   - {fileID: 2078363586}

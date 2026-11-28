@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 864d6b82a4d26dd40b9623f396c9f8cf, type: 3}
+  m_Name: Level01
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  package: {fileID: 11400000, guid: 31bd5a3ac44029347bf3dac0c77222af, type: 2}
+  levelPlatformsPrefab:
+  - {fileID: 3487258548234624653, guid: 145398a73f4d5364b8a84ab25d2ca96a, type: 3}
+  - {fileID: 3487258548234624653, guid: ac8a4e005bce63844927f194df544370, type: 3}
+  roadMaxProgress: 75
+  roadSpeed: 6

@@ -24,7 +24,7 @@ public class PlatformsSystem : MonoBehaviour
     }
     public void RemoveOldPlatform()
     {
-        if (platformsQueue.Count > 4)
+        if (platformsQueue.Count > 6)
         {
             GameObject oldPlatform = platformsQueue.Dequeue();
             Destroy(oldPlatform);
