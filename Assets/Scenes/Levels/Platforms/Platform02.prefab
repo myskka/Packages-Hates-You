@@ -222,8 +222,12 @@ MonoBehaviour:
   - {fileID: 3487258548234624653}
   platformsSystem: {fileID: 0}
   platformYAxisOffset: 0
-  platformXAxisOffset: -15
-  SpawnTimer: 10.5
+  platformXAxisOffset: 25
+  platformLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  raycastOriginYOffset: 2
+  raycastDistance: 250
 --- !u!65 &1121363865510327819
 BoxCollider:
   m_ObjectHideFlags: 0

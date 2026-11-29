@@ -376,6 +376,7 @@ MonoBehaviour:
   startingPlat:
   - {fileID: 2035829275}
   currentPlatform: {fileID: 2035829275}
+  playerTransform: {fileID: 202748870}
   platformsSpeed: 7
 --- !u!1 &410087039
 GameObject:
@@ -872,8 +873,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 371109105}
     m_Modifications:
     - target: {fileID: 1205238232291828553, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1205238232291828553, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.4
+      value: -7.92
       objectReference: {fileID: 0}
     - target: {fileID: 1205238232291828553, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
       propertyPath: m_LocalPosition.y
@@ -924,12 +929,28 @@ PrefabInstance:
       value: Floor
       objectReference: {fileID: 0}
     - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: SpawnTimer
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: spawn_amount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
       propertyPath: platformsSystem
       value: 
       objectReference: {fileID: 371109106}
     - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: raycastDistance
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
       propertyPath: platformXAxisOffset
-      value: -13
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
+      propertyPath: platformLayer.m_Bits
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 7974443324901160124, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
       propertyPath: levelPlatformsPrefab.Array.size
@@ -944,7 +965,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3487258548234624653, guid: ac8a4e005bce63844927f194df544370, type: 3}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5649823234178969444, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 76f555ba7c538d14291efb1e0ade7bca, type: 3}

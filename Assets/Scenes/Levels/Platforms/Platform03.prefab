@@ -223,6 +223,8 @@ MonoBehaviour:
   platformsSystem: {fileID: 0}
   platformYAxisOffset: -10
   platformXAxisOffset: -15
+  spawn_amount: 2
+  SpawnTimer: 1.5
 --- !u!65 &1121363865510327819
 BoxCollider:
   m_ObjectHideFlags: 0

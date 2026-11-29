@@ -58,12 +58,12 @@ public class PlayerController : MonoBehaviour
             if (oneWayPlatform != null)
             {
                 oneWayPlatform.TryIgnoreCollision(GetComponent<Collider>());
-                oneWayPlatform.levels.SpawnOnContact();
+                //oneWayPlatform.levels.SpawnOnContact();
             }
 
             if (level != null)
             {
-                level.SpawnOnContact();
+                //level.SpawnOnContact();
             }
         }
     }
