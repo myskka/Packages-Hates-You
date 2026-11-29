@@ -14,8 +14,6 @@ public class PackageHealth : MonoBehaviour
 
     }
     [SerializeField] private PackageData package;
-    [SerializeField] private float damageJumpForce = 0.25f;
-
     [SerializeField] private Transform packagePosition;
     [SerializeField] private Transform playerPosition;
     public Vector3 PostionOffset = new Vector3(-8, 0, 0);
@@ -23,7 +21,7 @@ public class PackageHealth : MonoBehaviour
 
     [SerializeField] private Camera mainCam;
     [SerializeField] private float screenPadding = 0.05f;
-
+    [SerializeField] private GameObject QTE_Sprite;
     public PackageState currState = PackageState.ON;
     private Rigidbody body;
     private Collider coll;
@@ -35,9 +33,10 @@ public class PackageHealth : MonoBehaviour
         body = GetComponent<Rigidbody>();
         coll = GetComponent<Collider>();
 
+        package = GameManager.Instance.package;
+
         packagePosition = transform;
 
-        
         SetCurrentState(currState);
 
         CurrentHealth = package.maxHealth;
@@ -50,6 +49,7 @@ public class PackageHealth : MonoBehaviour
         switch (state)
         {
             case PackageState.ON:
+                QTE_Sprite.SetActive(false);
                 body.isKinematic = true;
                 StartRowdyTimer(package.rowdyDurations);
                 StayWithPlayer();
@@ -58,6 +58,7 @@ public class PackageHealth : MonoBehaviour
                 break;
 
             case PackageState.ROWDY:
+                QTE_Sprite.SetActive(true);
                 body.isKinematic = true;
                 StartRowdyTimer(package.rowdyDurations);
                 StayWithPlayer();
@@ -66,6 +67,7 @@ public class PackageHealth : MonoBehaviour
                 break;
 
             case PackageState.OFF:
+                QTE_Sprite.SetActive(false);
                 body.isKinematic = false;
                 coll.enabled = true;
                 is_playing = false;
@@ -112,6 +114,8 @@ public void FixedUpdate()
         }
 
         LimitToCamera();
+
+        body.AddForce(Physics.gravity * package.gravityScale, ForceMode.Acceleration);
     }
 
     public void Update()

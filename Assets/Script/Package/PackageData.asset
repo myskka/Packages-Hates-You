@@ -13,3 +13,7 @@ MonoBehaviour:
   m_Name: PackageData
   m_EditorClassIdentifier: Assembly-CSharp::PackageData
   maxHealth: 4
+  gravityScale: 0.05
+  jumpStrength: 5
+  rowdyDurations: 3
+  rowdyChance: 0.6
