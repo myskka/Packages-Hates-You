@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
     public GameState currState { get; private set; } = GameState.Process;
 
     [Header("References")]
-    [SerializeField] private LevelData levelData;
+    public LevelData levelData;
     public PackageData package;
     public int scorePoints { get; private set; }
     public float roadCurrentProgress;
