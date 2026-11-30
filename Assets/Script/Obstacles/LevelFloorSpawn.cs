@@ -23,6 +23,8 @@ public class Levels : MonoBehaviour
     {
         is_playing = true;
         TimeLeft = SpawnTimer;
+
+        levelPlatformsPrefab = GameManager.Instance.levelData.levelPlatformsPrefab;
     }
 
     public void SpawnOnContact()
