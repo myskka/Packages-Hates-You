@@ -22,6 +22,7 @@ public class PackageHealth : MonoBehaviour
     [SerializeField] private Camera mainCam;
     [SerializeField] private float screenPadding = 0.05f;
     [SerializeField] private GameObject QTE_Sprite;
+    float jumpMultiplier = 1f;
     public PackageState currState = PackageState.ON;
     private Rigidbody body;
     private Collider coll;
@@ -50,6 +51,7 @@ public class PackageHealth : MonoBehaviour
         {
             case PackageState.ON:
                 QTE_Sprite.SetActive(false);
+
                 body.isKinematic = true;
                 StartRowdyTimer(package.rowdyDurations);
                 StayWithPlayer();
@@ -59,6 +61,7 @@ public class PackageHealth : MonoBehaviour
 
             case PackageState.ROWDY:
                 QTE_Sprite.SetActive(true);
+
                 body.isKinematic = true;
                 StartRowdyTimer(package.rowdyDurations);
                 StayWithPlayer();
@@ -68,6 +71,7 @@ public class PackageHealth : MonoBehaviour
 
             case PackageState.OFF:
                 QTE_Sprite.SetActive(false);
+
                 body.isKinematic = false;
                 coll.enabled = true;
                 is_playing = false;
@@ -131,31 +135,29 @@ public void FixedUpdate()
         if (collision.transform == playerPosition|| collision.gameObject.CompareTag("Player"))
         {
             SetCurrentState(PackageState.ON);
+            jumpMultiplier = 1f;
             return;
         }
 
-        if (collision.gameObject.CompareTag("Floor"))
-        {
-            PackageJump(package.jumpStrength);
-            TakeDamage(1);
-        }
+        jumpMultiplier = Mathf.Clamp(jumpMultiplier - 0.25f, 0.1f, 1f);
+
+        PackageJump((package.jumpStrength * jumpMultiplier));
+        TakeDamage(1);
             
     }
 
     public void TakeDamage(int amount)
     {
-    // just to check if the package is taking damage.
-        Debug.Log($"{gameObject.name} damaged!");
-
         if (amount <= 0 || CurrentHealth <= 0)
             return;
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
+        GameManager.Instance.UpdateHealth(CurrentHealth);
 
-        if (CurrentHealth == 0)
-            Debug.Log($"{gameObject.name} dead!");
-
-        
+        if (CurrentHealth <= 0)
+        {
+            GameManager.Instance.GameOver();
+        }
     }
 
     public void disableCollision(float dur)
@@ -211,7 +213,7 @@ public void FixedUpdate()
         }
     }
 
-    public void PackageJump(int multiplier)
+    public void PackageJump(float multiplier)
     {
         disableCollision(0.5f);
         float awayPos = transform.position.x - playerPosition.position.x;

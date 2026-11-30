@@ -45,6 +45,7 @@ public class PlayerState : MonoBehaviour
             if (packageState.currState != PackageHealth.PackageState.ROWDY)
             {
                 ChangePlayerState(states.RUN);
+                QTE.OutRowd();
             }
         }
     }

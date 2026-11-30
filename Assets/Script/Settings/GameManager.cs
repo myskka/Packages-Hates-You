@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text progressLabel;
     public static GameManager Instance { get; private set; }
 
+    public SceneChanger SC;
     public enum GameState
     {
         Process,
@@ -67,12 +68,20 @@ public class GameManager : MonoBehaviour
 
         if (roadCurrentProgress >= levelData.roadMaxProgress)
         {
+            GameComplete();
             Debug.Log("Finished the current Level!");
         }
     }
 
     public void RestartGame()
     {
+        roadCurrentProgress += 0;
+
+        progressSlider.value = roadCurrentProgress;
+
+        String progressText = ($"Progress: {roadCurrentProgress:0} | {levelData.roadMaxProgress:0}");
+        progressLabel.text = progressText;
+
         Time.timeScale = 1f; 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -83,10 +92,10 @@ public class GameManager : MonoBehaviour
     public List<RawImage> sprites = new List<RawImage>();
     private void SetUpHealthBar()
     {
-        for (int i = 1; i < package.maxHealth; i++)
+        for (int i = 0; i < package.maxHealth; i++)
         {
-            GameObject healthSprite = new GameObject("healthSprite01");
-            healthSprite.transform.SetParent(HealthContainer.transform);
+            GameObject healthSprite = new GameObject($"healthSprite_{i}");
+            healthSprite.transform.SetParent(HealthContainer.transform, false);
 
             RawImage healthImage = healthSprite.AddComponent<RawImage>();
             healthImage.rectTransform.sizeDelta = new Vector2(50f, 50f);
@@ -98,19 +107,20 @@ public class GameManager : MonoBehaviour
 
     public void UpdateHealth(int currHealth)
     {
-        for (int i = 1; i < sprites.Count; i++)
+        for (int i = 0; i < sprites.Count; i++)
         {
-            if (i < currHealth)
-            {
-                sprites[i].texture = HealthDefault;
-            }
-
-            else
-            {
-                sprites[i].texture = HealthDamaged;
-            }
+            sprites[i].texture = i < currHealth ? HealthDefault : HealthDamaged;
         }
     }
 
+    public void GameComplete() 
+    {
+        SC.LoadScene("MainMenu");
+    }
+
+    public void GameOver()
+    {
+        SC.LoadScene("MainMenu");
+    }
 
 }

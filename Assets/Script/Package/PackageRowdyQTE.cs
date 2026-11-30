@@ -9,7 +9,9 @@ public class PackageRowdyQTE : MonoBehaviour
 
     public Slider QTE_Progress;
     public CanvasGroup QTE_Hud;
-    public TMP_Text QTE_BUTTON_text;
+    public RawImage QTE_BUTTON_Image;
+    public Texture leftButton;
+    public Texture rightButton;
 
     float currentRowdy = 0.0f;
     float maxRowdy = 0.0f;
@@ -57,8 +59,18 @@ public class PackageRowdyQTE : MonoBehaviour
             packageState.SetCurrentState(PackageHealth.PackageState.OFF);
         }
 
-        if (flipped) QTE_BUTTON_text.text = "-->";
-        else QTE_BUTTON_text.text = "<--";
+        ButtonUI();
+    }
+    public Vector2 DefaultSize = new Vector2(50f, 50f);
+    public void ButtonUI()
+    {
+        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+            QTE_BUTTON_Image.rectTransform.sizeDelta = DefaultSize * 0.8f;
+        else if (Input.GetKeyUp(KeyCode.A) || Input.GetKeyUp(KeyCode.LeftArrow) || Input.GetKeyUp(KeyCode.D) || Input.GetKeyUp(KeyCode.RightArrow))
+            QTE_BUTTON_Image.rectTransform.sizeDelta = DefaultSize;
+
+        if (flipped) QTE_BUTTON_Image.texture = leftButton;
+        else QTE_BUTTON_Image.texture = rightButton;
     }
 
     public void OutRowd()
@@ -73,6 +85,7 @@ public class PackageRowdyQTE : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) 
             { 
                 currentRowdy += 5f;
+                flipped = !flipped;
             }
         }
         else
@@ -80,6 +93,7 @@ public class PackageRowdyQTE : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) 
             { 
                 currentRowdy += 5f;
+                flipped = !flipped;
             }
         }
     }
@@ -88,7 +102,7 @@ public class PackageRowdyQTE : MonoBehaviour
     {
         if (currentRowdy > 0f)
         {
-            currentRowdy -= 1f * Time.deltaTime;
+            currentRowdy -= package.rowdyStrength * Time.deltaTime;
             currentRowdy = Mathf.Clamp(currentRowdy, 0f, maxRowdy);
         }
     }
