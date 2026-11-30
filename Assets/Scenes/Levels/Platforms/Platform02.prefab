@@ -220,6 +220,7 @@ MonoBehaviour:
   levelPlatformsPrefab:
   - {fileID: 3487258548234624653, guid: 145398a73f4d5364b8a84ab25d2ca96a, type: 3}
   - {fileID: 3487258548234624653}
+  - {fileID: 218749332646768186, guid: 0ecc5f1a34eaa6b48b0b028520154c33, type: 3}
   platformsSystem: {fileID: 0}
   platformYAxisOffset: 0
   platformXAxisOffset: 25
