@@ -23,8 +23,6 @@ public class Levels : MonoBehaviour
     {
         is_playing = true;
         TimeLeft = SpawnTimer;
-
-        levelPlatformsPrefab = GameManager.Instance.levelData.levelPlatformsPrefab;
     }
 
     public void SpawnOnContact()
@@ -115,6 +113,7 @@ public class Levels : MonoBehaviour
         GameObject platform = Instantiate(levelPlatformsPrefab[index], position, Quaternion.identity);
         Levels p = platform.GetComponent<Levels>();
         platform.transform.SetParent(platformsSystem.transform, true);
+        p.levelPlatformsPrefab = GameManager.Instance.levelData.levelPlatformsPrefab;
 
         if (p != null)
         {
