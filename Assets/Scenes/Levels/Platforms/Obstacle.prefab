@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: b5d75b7eef20a30499eba698ad442ce6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -129,7 +129,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Levels
   levelPlatformsPrefab: []
   platformsSystem: {fileID: 0}
-  obstaclePrefab: {fileID: 218749332646768186}
   platformYAxisOffset: 0
   platformXAxisOffset: 0
   platformLayer:
@@ -149,4 +148,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 671e3208100d66641a3d18e48c826c24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Function
-  packageHealth: {fileID: 0}
