@@ -16,6 +16,8 @@ MonoBehaviour:
   levelPlatformsPrefab:
   - {fileID: 3487258548234624653, guid: 145398a73f4d5364b8a84ab25d2ca96a, type: 3}
   - {fileID: 3487258548234624653, guid: ac8a4e005bce63844927f194df544370, type: 3}
-  - {fileID: 218749332646768186, guid: 0ecc5f1a34eaa6b48b0b028520154c33, type: 3}
+  - {fileID: 3487258548234624653, guid: fc99c76b7948750419217dfcc17f4759, type: 3}
+  - {fileID: 3487258548234624653, guid: 490b33dcb3372ca418c632f942d37505, type: 3}
+  - {fileID: 3487258548234624653, guid: 6acff1bde0a287242b0ae723efa1d6c9, type: 3}
   roadMaxProgress: 75
   roadSpeed: 6

@@ -11,9 +11,8 @@ GameObject:
   - component: {fileID: 3859656679263741969}
   - component: {fileID: 2306821550248501694}
   - component: {fileID: 7055610146888586759}
-  - component: {fileID: 7320856869570740053}
-  - component: {fileID: -1421877576262611757}
   - component: {fileID: 1615638246296600687}
+  - component: {fileID: 8462610963613985718}
   m_Layer: 0
   m_Name: Obstacle
   m_TagString: Untagged
@@ -93,8 +92,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7320856869570740053
-MeshCollider:
+--- !u!114 &1615638246296600687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218749332646768186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 671e3208100d66641a3d18e48c826c24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Function
+--- !u!65 &8462610963613985718
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -108,43 +119,9 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &-1421877576262611757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 218749332646768186}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dae3dc68f55b8e94f9c9de47ec4adbb6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Levels
-  levelPlatformsPrefab: []
-  platformsSystem: {fileID: 0}
-  platformYAxisOffset: 0
-  platformXAxisOffset: 0
-  platformLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  raycastOriginYOffset: 0
-  raycastDistance: 0
---- !u!114 &1615638246296600687
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 218749332646768186}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 671e3208100d66641a3d18e48c826c24, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Function
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 0.64685726}
+  m_Center: {x: 0, y: 0, z: 0.00835371}
