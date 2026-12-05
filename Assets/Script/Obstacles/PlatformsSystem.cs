@@ -9,7 +9,6 @@ public class PlatformsSystem : MonoBehaviour
     public GameObject currentPlatform;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Camera mainCamera;
-    float maxPlatformDistance = 25f;
     int minPlatforms = 4;
     public float platformsSpeed = 15f;
 

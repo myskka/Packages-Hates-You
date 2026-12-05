@@ -13,6 +13,11 @@ MonoBehaviour:
   m_Name: Laptop
   m_EditorClassIdentifier: Assembly-CSharp::PackageData
   maxHealth: 3
+  gravityScale: 0.4
   jumpStrength: 8
+  rowdyHealth: 50
+  rowdyStrength: 5
   rowdyDurations: 6
   rowdyChance: 0.3
+  HealthDefault: {fileID: 0}
+  HealthDamaged: {fileID: 0}

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PackageHealth : MonoBehaviour
@@ -10,42 +9,42 @@ public class PackageHealth : MonoBehaviour
         ON,
         ROWDY,
         OFF
-
     }
+
     [SerializeField] private PackageData package;
     [SerializeField] private Transform packagePosition;
     [SerializeField] private Transform playerPosition;
     public Vector3 PostionOffset = new Vector3(-8, 0, 0);
     public int CurrentHealth { get; private set; }
 
-    [SerializeField] private Camera mainCam;
-    [SerializeField] private float screenPadding = 0.05f;
+    public Transform center;
+    [SerializeField] private float maxOffsetX = 10f;
     [SerializeField] private GameObject QTE_Sprite;
-    float jumpMultiplier = 1f;
+
+    private float jumpMultiplier = 1f;
     public PackageState currState = PackageState.ON;
     private Rigidbody body;
     private Collider coll;
 
     private Coroutine collCoroutine;
 
+    public bool is_playing = false;
+    public float time_left = 0f;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         coll = GetComponent<Collider>();
 
-        package = GameManager.Instance.package;
+        if (GameManager.Instance != null && GameManager.Instance.package != null) package = GameManager.Instance.package;
 
         packagePosition = transform;
-
         SetCurrentState(currState);
-
         CurrentHealth = package.maxHealth;
     }
 
     public void SetCurrentState(PackageState state)
     {
-        currState = state;
-
         switch (state)
         {
             case PackageState.ON:
@@ -75,31 +74,28 @@ public class PackageHealth : MonoBehaviour
                 coll.enabled = true;
                 is_playing = false;
 
-                PackageJump(package.jumpStrength);
+                if (currState != state)
+                    PackageJump(package.jumpStrength);
 
                 Debug.Log($"Package State: {currState} | PACKAGE OFF");
-
                 break;
         }
+
+        currState = state;
     }
 
-    private void LimitToCamera()
+    private void LimitX()
     {
-        if (mainCam == null) return;
+        if (body == null) return;
 
-        
-        Vector3 viewPos = mainCam.WorldToViewportPoint(body.position);
-        float clampedX = Mathf.Clamp(viewPos.x, screenPadding, 1f - screenPadding);
+        float centerX = center != null ? center.position.x : 0f;
+        float minBoundX = centerX - maxOffsetX;
+        float maxBoundX = centerX + maxOffsetX;
+        float clampedX = Mathf.Clamp(body.position.x, minBoundX, maxBoundX);
 
-        if (!Mathf.Approximately(viewPos.x, clampedX))
+        if (!Mathf.Approximately(body.position.x, clampedX))
         {
-            viewPos.x = clampedX;
-            Vector3 clampedWorldPos = mainCam.ViewportToWorldPoint(viewPos);
-
-            clampedWorldPos.y = body.position.y;
-            clampedWorldPos.z = body.position.z;
-
-            body.position = clampedWorldPos;
+            body.position = new Vector3(clampedX, body.position.y, body.position.z);
 
             if (!body.isKinematic)
             {
@@ -108,17 +104,19 @@ public class PackageHealth : MonoBehaviour
         }
     }
 
-
-public void FixedUpdate()
+    public void FixedUpdate()
     {
         if (currState == PackageState.ON || currState == PackageState.ROWDY)
         {
             StayWithPlayer();
         }
 
-        LimitToCamera();
+        if (!body.isKinematic)
+        {
+            body.AddForce(Physics.gravity * package.gravityScale, ForceMode.Acceleration);
+        }
 
-        body.AddForce(Physics.gravity * package.gravityScale, ForceMode.Acceleration);
+        LimitX();
     }
 
     public void Update()
@@ -128,21 +126,20 @@ public void FixedUpdate()
             RowdyTimer();
         }
     }
-    // this calls the damage thingy when it touches the floor.
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.transform == playerPosition|| collision.gameObject.CompareTag("Player"))
+        if (collision.transform == playerPosition || collision.gameObject.CompareTag("Player"))
         {
             SetCurrentState(PackageState.ON);
             jumpMultiplier = 1f;
             return;
         }
+        TakeDamage(1);
+        SetCurrentState(PackageState.ON);
 
         jumpMultiplier = Mathf.Clamp(jumpMultiplier - 0.25f, 0.1f, 1f);
 
-        PackageJump((package.jumpStrength * jumpMultiplier));
-        TakeDamage(1);
-            
+        PackageJump(package.jumpStrength * jumpMultiplier);
     }
 
     public void TakeDamage(int amount)
@@ -177,14 +174,12 @@ public void FixedUpdate()
         collCoroutine = null;
     }
 
-    public bool is_playing = false;
-    public float time_left = 0f;
-
     public void StartRowdyTimer(float duration)
     {
         is_playing = true;
         time_left = duration;
     }
+
     public void RowdyTimer()
     {
         if (!is_playing) return;
@@ -215,18 +210,35 @@ public void FixedUpdate()
     public void PackageJump(float multiplier)
     {
         disableCollision(0.5f);
-        float awayPos = transform.position.x - playerPosition.position.x;
-        Vector3 awayDir = Vector3.left;
 
         body.linearVelocity = Vector3.zero;
         body.angularVelocity = Vector3.zero;
 
-        awayDir = (Random.value > 0.5f) ? Vector3.right : Vector3.left;
+        Vector3 awayDir = (Random.value > 0.5f) ? Vector3.right : Vector3.left;
 
         body.AddForce((Vector3.up * multiplier) + (awayDir * 2.5f), ForceMode.Impulse);
     }
+
     public void StayWithPlayer()
     {
-        if (playerPosition != null) transform.position = playerPosition.position + PostionOffset;
+        if (playerPosition != null)
+            transform.position = playerPosition.position + PostionOffset;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        float centerX = center != null ? center.position.x : 0f;
+        float minBoundX = centerX - maxOffsetX;
+        float maxBoundX = centerX + maxOffsetX;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(
+            new Vector3(minBoundX, transform.position.y - 5f, transform.position.z),
+            new Vector3(minBoundX, transform.position.y + 5f, transform.position.z)
+        );
+        Gizmos.DrawLine(
+            new Vector3(maxBoundX, transform.position.y - 5f, transform.position.z),
+            new Vector3(maxBoundX, transform.position.y + 5f, transform.position.z)
+        );
     }
 }

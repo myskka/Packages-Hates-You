@@ -19,5 +19,6 @@ MonoBehaviour:
   - {fileID: 3487258548234624653, guid: fc99c76b7948750419217dfcc17f4759, type: 3}
   - {fileID: 3487258548234624653, guid: 490b33dcb3372ca418c632f942d37505, type: 3}
   - {fileID: 3487258548234624653, guid: 6acff1bde0a287242b0ae723efa1d6c9, type: 3}
+  - {fileID: 3487258548234624653, guid: ddff48289a98b7748b1f0e5f76d663f4, type: 3}
   roadMaxProgress: 75
-  roadSpeed: 6
+  roadSpeed: 4

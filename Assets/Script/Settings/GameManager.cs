@@ -98,7 +98,7 @@ public class GameManager : MonoBehaviour
             healthSprite.transform.SetParent(HealthContainer.transform, false);
 
             RawImage healthImage = healthSprite.AddComponent<RawImage>();
-            healthImage.rectTransform.sizeDelta = new Vector2(50f, 50f);
+            healthImage.rectTransform.sizeDelta = new Vector2(35f, 35f);
             healthImage.texture = HealthDefault;
 
             sprites.Add(healthImage);

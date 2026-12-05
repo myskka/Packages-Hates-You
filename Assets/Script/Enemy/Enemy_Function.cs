@@ -25,13 +25,10 @@ public class Enemy_Function : MonoBehaviour
 
     private void HandlePlayerContact(GameObject other)
     {
-        // the player needs to be tagged as "Player" for this to work (I set the PlayerCharacter tag to "Player")
         if (!other.CompareTag("Player"))
             return;
 
-        packageHealth.SetCurrentState(PackageHealth.PackageState.OFF);
-        // not sure if we want the obstacle to be destroyed on contact, but I put it here for now
-        // fun note: what if we get destroyed a sprite of the obstacles on contact?
+        if (packageHealth.currState != PackageHealth.PackageState.OFF) packageHealth.SetCurrentState(PackageHealth.PackageState.OFF);
         Destroy(gameObject);
     }
 }
