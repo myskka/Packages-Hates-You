@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEditor.ShaderData;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PackageHealth : MonoBehaviour
